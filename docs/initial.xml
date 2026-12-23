@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="1" skipped="0" tests="5" time="6.857" timestamp="2026-12-23T15:58:56.721173+00:00">
+    <testcase classname="tests.test_history" name="test_no_duplicate_pending_request" time="1.547" />
+    <testcase classname="tests.test_history" name="test_request_again_after_outcome[approved-409]" time="1.194">
+      <failure message="assert 201 == 409&#10; +  where 201 = &lt;Response [201 Created]&gt;.status_code">tests/test_history.py:26: in test_request_again_after_outcome
+    assert result.status_code == expected
+E   assert 201 == 409
+E    +  where 201 = &lt;Response [201 Created]&gt;.status_code</failure>
+    </testcase>
+    <testcase classname="tests.test_history" name="test_request_again_after_outcome[declined-201]" time="1.352" />
+    <testcase classname="tests.test_history" name="test_request_again_after_outcome[cancelled-201]" time="1.442" />
+    <testcase classname="tests.test_history" name="test_colleagues_can_request_the_same_resource" time="1.240" />
+  </testsuite>
+</testsuites>

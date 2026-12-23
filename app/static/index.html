@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grantdesk · Access requests</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="data:,">
+  <script src="/desk.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="brand"><span class="mark" aria-hidden="true"></span>Grantdesk</div>
+      <span class="local">Local demo</span>
+      <div id="account" hidden>
+        <span id="who"></span>
+        <button id="logout" class="quiet">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="notice" role="status" hidden></p>
+    <form id="login" class="panel" hidden>
+      <h1>Sign in to Grantdesk</h1>
+      <p>Choose a demo account. The terminal shows a new password for each person when the lab starts.</p>
+      <fieldset>
+        <legend>Demo account</legend>
+        <div id="people"></div>
+      </fieldset>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" maxlength="128" autocomplete="off" required>
+      <button class="primary">Sign in</button>
+      <small>Employees see their requests. Reviewers can also decide requests from other people.</small>
+    </form>
+
+    <section id="desk" hidden>
+      <div class="row heading">
+        <h1>Access requests</h1>
+        <div class="actions">
+          <button id="refresh">Refresh</button>
+          <button id="new" class="primary">+ New request</button>
+        </div>
+      </div>
+      <div class="columns">
+        <section class="panel inbox" aria-label="Requests">
+          <div class="tabs" role="group" aria-label="Filter requests">
+            <button data-filter="all">All</button>
+            <button data-filter="pending">Pending <span id="count"></span></button>
+            <button data-filter="closed">Closed</button>
+            <button id="mine" data-filter="mine">Mine</button>
+          </div>
+          <div id="list"></div>
+          <p id="empty" hidden>No requests in this view.</p>
+        </section>
+        <section class="panel detail" id="detail" aria-label="Request details" hidden>
+          <div class="row">
+            <span id="number"></span>
+            <span id="status"></span>
+          </div>
+          <h2 id="resource"></h2>
+          <p id="author"></p>
+          <section class="block">
+            <h3>Business reason</h3>
+            <p id="reason"></p>
+          </section>
+          <section class="block">
+            <h3>Activity</h3>
+            <ol id="timeline"></ol>
+          </section>
+          <form id="outcome" class="block" hidden>
+            <label for="note" id="noteLabel">Review note</label>
+            <textarea id="note" name="note" rows="2" minlength="5" maxlength="240" required
+              placeholder="Explain the decision in 5–240 characters"></textarea>
+            <div class="actions">
+              <button value="approved" class="primary">Approve</button>
+              <button value="declined">Decline</button>
+              <button value="cancelled">Cancel request</button>
+            </div>
+          </form>
+          <p id="own" hidden>A different reviewer must decide your request.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="composer" aria-labelledby="newTitle">
+    <form id="create">
+      <h2 id="newTitle">New access request</h2>
+      <label for="choice">Resource</label>
+      <select name="resource" id="choice" required></select>
+      <label for="why">Business reason</label>
+      <textarea name="reason" id="why" rows="4" minlength="10" maxlength="300" required
+        placeholder="What do you need this resource for? (10–300 characters)"></textarea>
+      <p id="formError" role="alert" hidden></p>
+      <div class="actions">
+        <button class="primary">Submit request</button>
+        <button type="button" id="dismiss">Discard</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="rowTemplate">
+    <button class="entry">
+      <span class="row"><strong></strong><span class="state"></span></span>
+      <span class="row sub"><span class="by"></span><span class="ref"></span></span>
+    </button>
+  </template>
+</body>
+</html>

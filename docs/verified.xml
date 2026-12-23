@@ -1,0 +1,36 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="31" time="34.386" timestamp="2026-12-23T15:59:27.720631+00:00">
+    <testcase classname="tests.test_forms" name="test_invalid_request_saves_nothing[unknown-Read quarterly metrics.]" time="1.432" />
+    <testcase classname="tests.test_forms" name="test_invalid_request_saves_nothing[reports-               ]" time="0.942" />
+    <testcase classname="tests.test_forms" name="test_invalid_request_saves_nothing[reports-word]" time="1.008" />
+    <testcase classname="tests.test_forms" name="test_invalid_request_saves_nothing[reports-reason3]" time="1.004" />
+    <testcase classname="tests.test_forms" name="test_trimmed_reason_is_retained" time="0.986" />
+    <testcase classname="tests.test_forms" name="test_decision_requires_a_note" time="1.177" />
+    <testcase classname="tests.test_forms" name="test_stale_tab_prompts_for_refresh" time="1.005" />
+    <testcase classname="tests.test_history" name="test_no_duplicate_pending_request" time="0.957" />
+    <testcase classname="tests.test_history" name="test_request_again_after_outcome[approved-409]" time="1.310" />
+    <testcase classname="tests.test_history" name="test_request_again_after_outcome[declined-201]" time="1.330" />
+    <testcase classname="tests.test_history" name="test_request_again_after_outcome[cancelled-201]" time="1.472" />
+    <testcase classname="tests.test_history" name="test_colleagues_can_request_the_same_resource" time="1.321" />
+    <testcase classname="tests.test_history" name="test_a_retry_keeps_the_first_outcome" time="1.448" />
+    <testcase classname="tests.test_history" name="test_two_reviewers_leave_one_final_record" time="1.088" />
+    <testcase classname="tests.test_history" name="test_restart_preserves_history_and_expires_sessions" time="0.999" />
+    <testcase classname="tests.test_roles" name="test_employee_inbox_is_owner_scoped" time="1.364" />
+    <testcase classname="tests.test_roles" name="test_reviewer_sees_the_team_queue" time="1.398" />
+    <testcase classname="tests.test_roles" name="test_reviewer_needs_a_second_person_for_own_request[approved]" time="1.052" />
+    <testcase classname="tests.test_roles" name="test_reviewer_needs_a_second_person_for_own_request[declined]" time="1.061" />
+    <testcase classname="tests.test_roles" name="test_employee_cannot_review_a_colleague_request" time="1.111" />
+    <testcase classname="tests.test_roles" name="test_only_the_owner_can_cancel" time="1.180" />
+    <testcase classname="tests.test_roles" name="test_owner_receives_the_reviewer_decision[approved]" time="1.265" />
+    <testcase classname="tests.test_roles" name="test_owner_receives_the_reviewer_decision[declined]" time="1.094" />
+    <testcase classname="tests.test_sessions" name="test_inbox_requires_sign_in" time="0.827" />
+    <testcase classname="tests.test_sessions" name="test_employee_session_is_private" time="0.942" />
+    <testcase classname="tests.test_sessions" name="test_sign_out_removes_the_server_session" time="0.950" />
+    <testcase classname="tests.test_sessions" name="test_expiry_is_enforced_by_the_server" time="0.881" />
+    <testcase classname="tests.test_sessions" name="test_session_cookie_properties" time="0.929" />
+    <testcase classname="tests.test_sessions" name="test_browser_write_requires_the_app_header" time="1.034" />
+    <testcase classname="tests.test_sessions" name="test_browser_write_requires_the_right_origin" time="1.112" />
+    <testcase classname="tests.test_sessions" name="test_local_password_check" time="0.601" />
+  </testsuite>
+</testsuites>
