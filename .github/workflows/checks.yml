@@ -1,0 +1,51 @@
+name: Grantdesk checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests and Docker build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements*.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Run regression tests
+        run: python -m pytest -q --junitxml=artifacts/results.xml
+
+      - name: Show test totals
+        if: always() && hashFiles('artifacts/results.xml') != ''
+        shell: python
+        run: |
+          import os
+          import xml.etree.ElementTree as ET
+
+          suite = ET.parse("artifacts/results.xml").find("testsuite")
+          total, failures, errors, skipped = (
+              int(suite.get(key)) for key in ("tests", "failures", "errors", "skipped")
+          )
+          passed = total - failures - errors - skipped
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              print("### Grantdesk regression tests", file=summary)
+              print(f"**{passed} of {total} passed** · {failures} failed · {errors} errors · {skipped} skipped", file=summary)
+
+      - name: Save test results
+        if: always() && hashFiles('artifacts/results.xml') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          name: regression-results
+          path: artifacts/results.xml
+
+      - name: Build Docker image
+        run: docker build -t grantdesk:ci .
